@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:;">
+    <title>User Database - Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <a href="index.html" class="nav-item"><i class="fas fa-tasks"></i> Todos</a>
+            <a href="category-management.html" class="nav-item"><i class="fas fa-folder"></i> Categories</a>
+            <a href="user-management.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+            <a href="user-database.html" class="nav-item active"><i class="fas fa-database"></i> User Database</a>
+            <button id="logout-btn" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </nav>
+        <div class="quick-actions">
+            <div class="quick-action-card">
+                <i class="fas fa-database" style="font-size:2.5rem;color:#6c63ff;"></i>
+                <h3>View All Users</h3>
+                <p>See all registered users in the system</p>
+            </div>
+        </div>
+        <div class="content">
+            <div class="card">
+                <h2><i class="fas fa-database"></i> User Database</h2>
+                <table id="user-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="user-database.js"></script>
+</body>
+</html> 

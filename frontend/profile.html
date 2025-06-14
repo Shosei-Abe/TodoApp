@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <a href="index.html" class="nav-item"><i class="fas fa-tasks"></i> Todos</a>
+            <a href="categories.html" class="nav-item"><i class="fas fa-folder"></i> Categories</a>
+            <a href="profile.html" class="nav-item active"><i class="fas fa-user"></i> Profile</a>
+            <button id="logout-btn" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </nav>
+
+        <div class="content">
+            <div class="card">
+                <h2><i class="fas fa-user-circle"></i> User Profile</h2>
+                <div id="profile-info">
+                    <!-- Profile information will be loaded here -->
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-edit"></i> Update Profile</h2>
+                <form id="update-profile-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">New Password (leave blank to keep current)</label>
+                        <input type="password" id="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Update Profile
+                    </button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-exclamation-triangle"></i> Danger Zone</h2>
+                <button id="delete-account-btn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="user-management.js"></script>
+</body>
+</html> 

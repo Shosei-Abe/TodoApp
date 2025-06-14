@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:;">
+    <title>User Management - TodoApp</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <h1>TodoApp</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item"><i class="fas fa-tasks"></i> Todos</a>
+                <a href="category-management.html" class="nav-item"><i class="fas fa-folder"></i> Categories</a>
+                <a href="user-management.html" class="nav-item active"><i class="fas fa-user"></i> Profile</a>
+                <a href="user-database.html" class="nav-item"><i class="fas fa-database"></i> User Database</a>
+                <button id="logout-btn" class="btn btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <div class="quick-actions">
+            <div class="quick-action-card" onclick="document.getElementById('update-profile-form').scrollIntoView({behavior: 'smooth'})">
+                <i class="fas fa-user-edit"></i>
+                <h3>Update Profile</h3>
+                <p>Change your username or password</p>
+            </div>
+            <div class="quick-action-card" onclick="document.getElementById('delete-account-btn').scrollIntoView({behavior: 'smooth'})">
+                <i class="fas fa-user-times"></i>
+                <h3>Delete Account</h3>
+                <p>Remove your account and all data</p>
+            </div>
+            <div class="quick-action-card" onclick="window.location.href='category-management.html'">
+                <i class="fas fa-folder-plus"></i>
+                <h3>Manage Categories</h3>
+                <p>Create and organize your categories</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card profile-card">
+                <h2><i class="fas fa-user-circle"></i> User Profile</h2>
+                <div id="profile-info">
+                    <p>Loading profile...</p>
+                </div>
+            </div>
+
+            <div class="card update-profile-card">
+                <h2><i class="fas fa-user-edit"></i> Update Profile</h2>
+                <form id="update-profile-form" class="form">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="current-password"><i class="fas fa-lock"></i> Current Password:</label>
+                        <input type="password" id="current-password" name="current-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password"><i class="fas fa-key"></i> New Password:</label>
+                        <input type="password" id="new-password" name="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Update Profile</button>
+                </form>
+            </div>
+
+            <div class="card delete-account-card">
+                <h2><i class="fas fa-user-times"></i> Delete Account</h2>
+                <p class="warning-text"><i class="fas fa-exclamation-triangle"></i> Warning: This action cannot be undone. All your todos and categories will be permanently deleted.</p>
+                <button id="delete-account-btn" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Delete Account</button>
+            </div>
+        </div>
+    </div>
+    <script src="user-management.js"></script>
+</body>
+</html> 

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:;">
+    <title>Category Management - TodoApp</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <h1>TodoApp</h1>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-tasks"></i> Todos</a>
+                <a href="category-management.html" class="active"><i class="fas fa-folder"></i> Categories</a>
+                <a href="user-management.html"><i class="fas fa-user"></i> Profile</a>
+                <a href="user-database.html"><i class="fas fa-database"></i> User Database</a>
+                <button id="logout-btn" class="btn btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <div class="quick-actions">
+            <div class="quick-action-card" onclick="document.getElementById('add-category-btn').click()">
+                <i class="fas fa-folder-plus"></i>
+                <h3>Add Category</h3>
+                <p>Create a new category</p>
+            </div>
+            <div class="quick-action-card" onclick="window.location.href='index.html'">
+                <i class="fas fa-tasks"></i>
+                <h3>Manage Todos</h3>
+                <p>View and organize your todos</p>
+            </div>
+            <div class="quick-action-card" onclick="window.location.href='user-management.html'">
+                <i class="fas fa-user-cog"></i>
+                <h3>User Settings</h3>
+                <p>Update your profile settings</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card category-list-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-folder"></i> Categories</h2>
+                    <button id="add-category-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Category</button>
+                </div>
+                <div id="category-list" class="category-list">
+                    <p>Loading categories...</p>
+                </div>
+            </div>
+
+            <!-- Add/Edit Category Modal -->
+            <div id="category-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title"><i class="fas fa-folder-plus"></i> Add Category</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <form id="category-form" class="form">
+                        <input type="hidden" id="category-id">
+                        <div class="form-group">
+                            <label for="category-name"><i class="fas fa-tag"></i> Category Name:</label>
+                            <input type="text" id="category-name" name="name" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+                            <button type="button" class="btn btn-secondary close-modal"><i class="fas fa-times"></i> Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div id="delete-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-trash-alt"></i> Delete Category</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <p class="warning-text"><i class="fas fa-exclamation-triangle"></i> Are you sure you want to delete this category? All todos in this category will be uncategorized.</p>
+                    <div class="form-actions">
+                        <button id="confirm-delete" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Delete</button>
+                        <button class="btn btn-secondary close-modal"><i class="fas fa-times"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="category-management.js"></script>
+</body>
+</html> 
