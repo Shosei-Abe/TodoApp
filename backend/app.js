@@ -16,7 +16,9 @@ app.use(express.json());
 // CORS configuration
 const cors = require('cors');
 app.use(cors({
-    origin: ['http://127.0.0.1:5500', 'http://localhost:5500', 'http://127.0.0.1:8080', 'http://localhost:8080'],
+    // Reflect the request origin so the deployed frontend (same origin on
+    // Vercel) and local Live Server both work.
+    origin: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true
@@ -74,7 +76,12 @@ app.use((req, res) => {
     res.status(404).json({ message: 'Not Found' });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// Export for Vercel serverless (api/index.js); only listen when run directly.
+module.exports = app;
+
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
 
 

@@ -25,7 +25,7 @@ async function handleApiResponse(response) {
 // Load all users
 async function loadUsers() {
     try {
-        const response = await fetch('http://localhost:3000/users/all', {
+        const response = await fetch('/users/all', {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Accept': 'application/json'

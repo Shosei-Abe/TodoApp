@@ -18,7 +18,7 @@ let currentCategoryId = null;
 // Load categories
 async function loadCategories() {
     try {
-        const response = await fetch('http://localhost:3000/categories', {
+        const response = await fetch('/categories', {
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -65,8 +65,8 @@ async function saveCategory(event) {
 
     try {
         const url = currentCategoryId 
-            ? `http://localhost:3000/categories/${currentCategoryId}`
-            : 'http://localhost:3000/categories';
+            ? `/categories/${currentCategoryId}`
+            : '/categories';
         
         const response = await fetch(url, {
             method: currentCategoryId ? 'PUT' : 'POST',
@@ -95,7 +95,7 @@ async function saveCategory(event) {
 // Edit Category
 async function editCategory(id) {
     try {
-        const response = await fetch(`http://localhost:3000/categories/${id}`, {
+        const response = await fetch(`/categories/${id}`, {
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -117,7 +117,7 @@ async function editCategory(id) {
 // Delete Category
 async function deleteCategory(id) {
     try {
-        const response = await fetch(`http://localhost:3000/categories/${id}`, {
+        const response = await fetch(`/categories/${id}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`
