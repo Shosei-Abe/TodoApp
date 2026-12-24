@@ -21,7 +21,7 @@ let categories = [];
 // Load categories for dropdown
 async function loadCategories() {
     try {
-        const response = await fetch('http://localhost:3000/categories', {
+        const response = await fetch('/categories', {
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -46,7 +46,7 @@ async function loadCategories() {
 // Load todos
 async function loadTodos() {
     try {
-        const response = await fetch('http://localhost:3000/todos', {
+        const response = await fetch('/todos', {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Accept': 'application/json'
@@ -132,8 +132,8 @@ async function saveTodo(event) {
 
     try {
         const url = currentTodoId 
-            ? `http://localhost:3000/todos/${currentTodoId}`
-            : 'http://localhost:3000/todos';
+            ? `/todos/${currentTodoId}`
+            : '/todos';
         
         const response = await fetch(url, {
             method: currentTodoId ? 'PUT' : 'POST',
@@ -159,7 +159,7 @@ async function saveTodo(event) {
 // Edit Todo
 async function editTodo(id) {
     try {
-        const response = await fetch(`http://localhost:3000/todos/${id}`, {
+        const response = await fetch(`/todos/${id}`, {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Accept': 'application/json'
@@ -185,7 +185,7 @@ async function editTodo(id) {
 // Toggle Todo Complete
 async function toggleTodoComplete(id, completed) {
     try {
-        const response = await fetch(`http://localhost:3000/todos/${id}`, {
+        const response = await fetch(`/todos/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -208,7 +208,7 @@ async function toggleTodoComplete(id, completed) {
 // Delete Todo
 async function deleteTodo(id) {
     try {
-        const response = await fetch(`http://localhost:3000/todos/${id}`, {
+        const response = await fetch(`/todos/${id}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`

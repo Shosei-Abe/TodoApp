@@ -32,7 +32,7 @@ if (!token) {
 // Fetch todos from API and render them
 async function fetchTodos() {
   try {
-    const response = await fetch('http://localhost:3000/todos', {
+    const response = await fetch('/todos', {
       method: 'GET',
       headers: {
         'Authorization': 'Bearer ' + token
@@ -143,7 +143,7 @@ addForm.addEventListener('submit', async function(e) {
   if (text === '') return;
 
   try {
-    const response = await fetch('http://localhost:3000/todos', {
+    const response = await fetch('/todos', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -183,7 +183,7 @@ async function updateTodoStatus(id, isCompleted) {
   try {
     // Find the todo object to get its current text (if needed for full update)
     const todo = todosList.find(t => t.id === id);
-    const response = await fetch(`http://localhost:3000/todos/${id}`, {
+    const response = await fetch(`/todos/${id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -219,7 +219,7 @@ async function updateTodoStatus(id, isCompleted) {
 // Function to delete a todo
 async function deleteTodo(id) {
   try {
-    const response = await fetch(`http://localhost:3000/todos/${id}`, {
+    const response = await fetch(`/todos/${id}`, {
       method: 'DELETE',
       headers: {
         'Authorization': 'Bearer ' + token

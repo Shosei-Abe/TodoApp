@@ -13,7 +13,7 @@ const logoutBtn = document.getElementById('logout-btn');
 // Load user profile
 async function loadProfile() {
     try {
-        const response = await fetch('http://localhost:3000/users/profile', {
+        const response = await fetch('/users/profile', {
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -64,7 +64,7 @@ async function updateProfile(event) {
     }
 
     try {
-        const response = await fetch('http://localhost:3000/users/profile', {
+        const response = await fetch('/users/profile', {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -98,7 +98,7 @@ async function deleteAccount() {
     }
 
     try {
-        const response = await fetch('http://localhost:3000/users/profile', {
+        const response = await fetch('/users/profile', {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`
